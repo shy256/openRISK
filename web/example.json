@@ -1,0 +1,157 @@
+{
+  "title": "星湾音乐节 · 单场盈亏风险（虚构示例）",
+  "rows": [
+    {
+      "id": "Demand",
+      "name": "购票需求",
+      "unit": "人",
+      "kind": "pert",
+      "p": [
+        900,
+        1700,
+        2600
+      ],
+      "out": false
+    },
+    {
+      "id": "Capacity",
+      "name": "场地容量",
+      "unit": "人",
+      "kind": "fixed",
+      "p": [
+        2000
+      ],
+      "out": false
+    },
+    {
+      "id": "Price",
+      "name": "平均净票价",
+      "unit": "元/人",
+      "kind": "tri",
+      "p": [
+        168,
+        198,
+        238
+      ],
+      "out": false
+    },
+    {
+      "id": "Extra",
+      "name": "人均周边毛利",
+      "unit": "元/人",
+      "kind": "pert",
+      "p": [
+        5,
+        18,
+        45
+      ],
+      "out": false
+    },
+    {
+      "id": "Service",
+      "name": "人均现场服务成本",
+      "unit": "元/人",
+      "kind": "tri",
+      "p": [
+        22,
+        32,
+        50
+      ],
+      "out": false
+    },
+    {
+      "id": "Venue",
+      "name": "场地租金",
+      "unit": "元",
+      "kind": "uniform",
+      "p": [
+        65000,
+        85000
+      ],
+      "out": false
+    },
+    {
+      "id": "Stage",
+      "name": "演出与舞台费用",
+      "unit": "元",
+      "kind": "pert",
+      "p": [
+        145000,
+        180000,
+        230000
+      ],
+      "out": false
+    },
+    {
+      "id": "Ads",
+      "name": "宣传费用",
+      "unit": "元",
+      "kind": "tri",
+      "p": [
+        18000,
+        30000,
+        48000
+      ],
+      "out": false
+    },
+    {
+      "id": "Sold",
+      "name": "预计售票量",
+      "unit": "人",
+      "kind": "expr",
+      "expr": "min(Demand, Capacity)",
+      "out": true
+    },
+    {
+      "id": "Tickets",
+      "name": "票务净收入",
+      "unit": "元",
+      "kind": "expr",
+      "expr": "Sold * Price",
+      "out": true
+    },
+    {
+      "id": "FixedCost",
+      "name": "固定成本合计",
+      "unit": "元",
+      "kind": "expr",
+      "expr": "Venue + Stage + Ads",
+      "out": true
+    },
+    {
+      "id": "Contribution",
+      "name": "人均边际贡献",
+      "unit": "元/人",
+      "kind": "expr",
+      "expr": "Price + Extra - Service",
+      "out": true
+    },
+    {
+      "id": "BreakEven",
+      "name": "保本售票量",
+      "unit": "人",
+      "kind": "expr",
+      "expr": "FixedCost / Contribution",
+      "out": true
+    },
+    {
+      "id": "Profit",
+      "name": "单场利润",
+      "unit": "元",
+      "kind": "expr",
+      "expr": "Tickets + Sold * (Extra - Service) - FixedCost",
+      "out": true
+    },
+    {
+      "id": "Loss",
+      "name": "单场亏损额",
+      "unit": "元",
+      "kind": "expr",
+      "expr": "max(0, -Profit)",
+      "out": true
+    }
+  ],
+  "n": 30000,
+  "seed": 7319,
+  "method": "lhs"
+}

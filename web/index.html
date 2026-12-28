@@ -1,0 +1,246 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>openRISK</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#192942;font:14px/1.6 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header,.line,nav,.settings,.row,.flex{display:flex;align-items:center;gap:10px}
+header{background:#112541;color:white;padding:14px 3%;flex-wrap:wrap}strong{font-size:18px}header small{color:#90dace}
+.logo{display:flex;align-items:end;gap:3px;height:26px}.logo i{background:#5bdec8;width:5px;border-radius:0px}
+button,select,input{font:inherit;border:1px solid #d8dfe9;border-radius:2px;background:white;color:inherit;padding:7px 10px;min-width:0}
+button,select,input[type=checkbox]{cursor:pointer}button:hover{border-color:#009784;color:#008573}button:disabled{opacity:.5}
+header button{background:#213957;border-color:#425570;font-size:13px}header button:hover{color:#91f3dd}
+main{max-width:1700px;margin:auto;padding:24px 3%}.line{justify-content:space-between;flex-wrap:wrap}
+#title{font-size:23px;font-weight:bold;background:none;border:1px solid transparent;width:min(100%,440px);padding-left:0}
+input:focus,select:focus,#title:hover{outline:1px solid #18ac98}
+.settings{flex-wrap:wrap;font-size:13px;color:#596880}.settings input{width:114px}.primary,.primary:hover{background:#087e71;color:white;border:0;padding:10px 22px;font-weight:bold}
+section{border:1px solid #dfe5ed;border-radius:4px;padding:20px;background:white;min-width:0}
+h2{margin:0;font-size:17px}.row{display:grid;grid-template-columns:68px minmax(120px,1fr) 92px minmax(200px,1.55fr) 34px 24px;gap:6px;padding:10px 0;border-bottom:1px solid #eef1f5}
+.row input,.row select{width:100%;padding:7px 5px;font-size:13px}.row>input:first-child,.formula{font-family:Consolas,monospace;color:#007b70}
+.row button{border:none;padding:0;color:#8894a6;font-size:20px}.row button:hover{color:#c43d32}
+.row .flex{gap:4px}.row label{font-size:11px;min-width:0;color:#748299;flex:1}.row label input{display:block;color:#182942}
+input[type=checkbox]{accent-color:#078779;height:16px;margin:0}
+small,.hint,summary,.head{color:#67768d;font-size:12px}.head{border:0;background:#f5f7fa;padding:6px 0;text-align:center}
+details{margin-top:16px;font-size:13px}summary{cursor:pointer}.scroll{overflow:auto}.rows{min-width:545px}
+#pick{max-width:70%}.metric{font-size:32px;letter-spacing:-1px;line-height:1.2;font-weight:600;color:#087b70;margin:5px 0 16px}
+.chart{margin-top:21px}svg{display:block;width:100%}rect:hover{fill:#143c58}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.numbers div{background:#f5f8fa;padding:10px;border-radius:2px;overflow-wrap:anywhere}.numbers b{display:block;font-size:16px}
+table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;margin-top:16px}th,td{padding:10px 12px;border-bottom:1px solid #edf1f4}th{background:#f5f7fa;font-size:12px;color:#65738a}td:first-child,th:first-child{text-align:left}tbody tr:hover,.selected{background:#eaf8f5;cursor:pointer}
+#status{color:#087b70;font-size:13px;margin:8px 0}#status.error{color:#bb382b}
+input[type=number]{appearance:textfield}input::-webkit-inner-spin-button{appearance:none}
+[hidden]{display:none!important}
+main{max-width:1480px;padding-top:16px}
+#title{min-width:0;text-overflow:ellipsis;flex:1 1 290px}
+.settings label{white-space:nowrap}
+nav{display:flex;align-items:center;gap:0} .tabline{display:flex;align-items:center;border-bottom:1px solid #ccd8e3;margin:12px 0 18px;flex-wrap:wrap;gap:0}
+nav button{display:flex;align-items:center;gap:9px;font-weight:bold;font-size:16px;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:11px 26px;color:#586a80}
+nav button[aria-selected=true]{border-color:#078577;color:#007367}
+nav svg{width:19px;stroke:currentColor;fill:none;stroke-width:1.8}
+#status{margin-left:auto;overflow-wrap:anywhere}
+.switch{display:flex;background:#edf2f7;padding:3px;border-radius:3px}
+.switch button{background:none;border:none;color:#52647a}
+.switch .active{background:white;box-shadow:0 1px 4px #18365024;font-weight:bold;color:#006f65}
+#add,#export{color:#007469;border-color:#afd8d1;font-weight:bold}
+#rows{margin-top:16px;min-width:0}
+.row{grid-template-columns: minmax(75px,1fr) minmax(240px,3fr) minmax(100px,1.25fr) minmax(330px,5fr) 54px 32px;gap:12px;padding:9px 12px}
+.row:hover:not(.head),.row:focus-within{background:#f3faf9}
+.row .flex{gap:10px}
+.row label{font-size:12px;color:#50657b}
+.row input,.row select{padding:6px 8px;font-size:14px;text-overflow:ellipsis}
+.row input[type=checkbox]{width:17px;justify-self:center}
+.row button{background:transparent}
+.row .flag{display:flex;align-items:center;justify-content:center;gap:4px}.flag span{display:none}.row .flag input{margin:0}
+.head{font-weight:bold;text-align:left;padding:10px 12px}
+.head span:nth-child(5){text-align:center}
+#detail{padding:10px 12px;background:#f7fafc;overflow-wrap:anywhere}
+#chart{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(310px,1fr);align-items:center;gap:4%;margin:12px 0 0}
+.chartStats{border-left:1px solid #e1e8ef;padding-left:7%;min-width:0;overflow-wrap:anywhere}
+.numbers{grid-template-columns:repeat(2,minmax(0,1fr))}
+#report>section+section{margin-top:18px}
+#empty{text-align:center;padding:60px 15px}
+#empty p{color:#566b80}
+.selected td:first-child{box-shadow:inset 3px 0 #008676;color:#00695d;font-weight:bold}
+.exports{display:flex;gap:8px;flex-wrap:wrap}
+#word{padding:7px 12px}
+#report table,#chart svg{font-family:"Times New Roman",SimSun,"宋体",serif;color:black}
+#report table{border-block:1.5pt solid black}
+#report td{border:0}
+#report th{background:white;color:black;font-size:14px;border-bottom:.75pt solid black}
+@media(max-width:1024px){
+ .row{grid-template-columns:85px 1fr 105px 42px 24px;gap:6px}
+ .row>:nth-child(4){grid-row:2;grid-column:1/-1}
+ .head>:nth-child(4){display:none}
+ .row>:nth-child(5){grid-column:4;grid-row:1}
+ #chart{grid-template-columns:1fr;gap:16px}
+ .chartStats{border:0;padding:0;grid-row:1}
+ .numbers{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ header small{display:none}header strong{width:80%}header{gap:6px}
+ header button,.switch button,#add{font-size:12px;padding:6px}
+ section{padding:12px}#title{font-size:19px}
+ .settings{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .settings label{display:flex;align-items:center;gap:6px}.settings input{width:0;flex:1}
+ nav button{flex:1;justify-content:center}#status{width:100%;margin:6px 0;text-align:center}
+ nav{width:100%}.tabline{margin-bottom:10px}.head{display:none}
+ .row{grid-template-columns:70px 1fr 56px 26px;padding:12px 0;gap:8px}
+ .row>:nth-child(2){grid-row:1;grid-column:2/-1}
+ .row>:nth-child(3){grid-row:2;grid-column:1/3}
+ .row>:nth-child(4){grid-row:3}
+ .row>:nth-child(5){grid-column:3;grid-row:2}
+ .row .flag span{display:inline}.row button{grid-column:4;grid-row:2}
+ .row .flex{gap:5px}.row input{font-size:13px;padding:6px 4px}
+ #pick{max-width:100%;width:100%}.numbers{grid-template-columns:1fr 1fr}
+ #detail{display:none}
+}
+#language{color:#92efdc;border-color:#548b92}
+html:lang(en) .row label{font-size:11px}
+@media(min-width:1025px){html:lang(en) .row{grid-template-columns:minmax(75px,1fr) minmax(190px,3fr) minmax(115px,1.4fr) minmax(310px,5fr) 54px 32px}}
+@media(max-width:650px){.switch{flex-wrap:wrap}.settings label{min-width:0}nav button{padding-inline:10px}}
+.row .quick{font:inherit;white-space:nowrap;color:#00786b;background:#e6f6f2;padding:6px 9px}
+.row .quick:hover{background:#cceee6;color:#005c53}
+#builder{width:min(790px,96vw);padding:22px;border:0;color:inherit;border-radius:8px}
+#builder::backdrop{background:#10243d80}
+#builder h2{overflow-wrap:anywhere}
+#builder textarea{width:100%;resize:vertical;padding:10px;font:16px/1.5 Consolas,monospace;color:#006d61;border:1px solid #9dbab9}
+#palette{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px;margin:16px 0}
+#palette>div{min-width:0}
+#lookup{width:100%}
+#refs{height:204px;overflow:auto;border-bottom:1px solid #dde5ec}
+#refs button{display:block;text-align:left;width:100%;border-width:0 0 1px;overflow-wrap:anywhere}
+#refs b{color:#00786b;margin-right:8px}
+#keys,#functions{display:grid;gap:5px;grid-template-columns:repeat(3,1fr);margin-top:8px}
+#functions{grid-template-columns:repeat(2,1fr)}
+#palette button{padding:6px;font-size:14px}
+#palette button:hover{background:#effaf8}
+#builder .flex{justify-content:flex-end;margin-top:12px}
+#issue{margin-right:auto;color:#a53127;overflow-wrap:anywhere}
+@media(max-width:650px){
+ #builder{padding:12px}
+ #palette{grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+ #palette>div:first-child{grid-column:1/-1}
+ #refs{height:105px}
+ #palette button{padding:4px}
+}
+#vault{width:min(480px,94vw);padding:22px;border:0;border-radius:8px;color:inherit}
+#vault::backdrop{background:#10243d80}
+#vault .flex{flex-wrap:wrap;margin:12px 0}
+#vault label,#vault select{display:block;width:100%;margin:7px 0}
+#vault .hint{line-height:1.6}
+#vaultMessage{overflow-wrap:anywhere;color:#087b70}
+#vaultMessage.error,#removeLocal{color:#ac382d}
+
+#interval{border-top:1px solid #dae4eb;margin-top:18px;padding-top:14px}
+#interval .line{flex-wrap:wrap;justify-content:flex-start;gap:8px}
+#interval .line span{margin-right:auto;color:#435870}
+#interval button{min-width:58px}
+#interval button[aria-pressed=true]{background:#087e71;color:white;border-color:#087e71}
+#interval .fields,.probabilities{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+#interval label{font-size:13px;color:#435870}
+#interval input{display:block;width:100%;margin-top:4px;font-size:15px;color:#132943}
+.probabilities{grid-template-columns:repeat(3,1fr);gap:3px;text-align:center}
+.probabilities div{padding:8px 2px;background:#edf3fa;color:#335d89;border-top:3px solid #739bc4}
+.probabilities div:nth-child(2){background:#e3f6f1;color:#006d61;border-color:#078577}
+.probabilities b{display:block;font-size:clamp(14px,2vw,22px)}
+#interval [role=alert]{color:#ad341e}
+.boundary{touch-action:none;cursor:ew-resize}
+@media(max-width:680px){#interval .fields{grid-template-columns:repeat(2,minmax(0,1fr))}.probabilities{font-size:12px}}
+#checks{margin:0 0 16px;padding:10px 12px;background:#f3f8fa}
+#checks label{display:inline-flex;align-items:center;gap:6px}
+#checks input[type=number]{width:85px}
+#checks div{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#checks [hidden]{display:none}
+#curves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:15px}
+#curves>div{background:#f6f9fb;padding:10px}
+#stability p{overflow-wrap:anywhere;margin:7px 0}
+#stability th{white-space:normal;min-width:76px}
+#stability td,#stability th{padding:9px 6px}
+#stability tbody tr:hover{cursor:default}
+
+.row .fitOpen{font-size:12px;align-self:end;min-height:32px;padding:5px}
+#fitDialog{width:min(920px,96vw);max-height:93vh;box-sizing:border-box;padding:20px;border:none;border-radius:10px;color:#213957;font-size:14px}
+#fitDialog::backdrop{background:#10274388}
+#fitDialog .flex{flex-wrap:wrap;margin:10px 0}
+#fitDialog :is(input,select,label){max-width:100%}
+#fitDialog h2{flex:1;overflow-wrap:anywhere}
+#fitDialog p{line-height:1.6;margin:8px 0}
+#fitDialog .note{font-size:12px;color:#51657b}
+#fitCheck{background:#eff7f7;padding:10px}
+#fitDialog td{font-variant-numeric:tabular-nums}
+#fitDialog .bad{color:#b53524;font-weight:bold}
+#fitPlots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px}
+#fitPlots svg{width:100%;background:#f7f9fc}
+#fitDialog footer{text-align:right;margin-top:14px}
+@media(max-width:560px){#fitDialog{padding:12px}.row .fitOpen{font-size:11px;padding:3px}}
+#sourceDialog{width:min(480px,85vw);border:0;border-radius:15px;padding:22px;color:inherit}
+#sourceDialog::backdrop{background:#14263666}
+#sourceFields label{display:grid;gap:4px;margin:12px 0;font-size:13px}
+#sourceFields textarea{font:inherit;resize:vertical;border:1px solid #bdcbd7;border-radius:6px;padding:8px}
+.sourceActions{display:grid;gap:3px}
+.row .sourceActions button{font-size:12px;min-height:0;padding:4px;grid-area:auto}
+#customReport{margin:14px 0;padding:12px;background:#f5f9fa;border-radius:8px}
+#customReport summary{color:#00695d;cursor:pointer;font-weight:600}
+#choices fieldset{display:flex;flex-wrap:wrap;gap:8px 16px;border:0;margin:12px 0;padding:4px 0;min-width:0}
+#choices legend{font-weight:600;margin-bottom:6px}
+#choices label{display:flex;align-items:center;gap:4px;font-size:13px;overflow-wrap:anywhere}
+#choices input{accent-color:#00786b}
+#pictures{margin-top:12px;align-items:center}
+</style>
+<header><span class="logo"><i style="height:35%"></i><i style="height:75%"></i><i style="height:100%"></i><i style="height:55%"></i></span><strong>openRISK</strong><small style="margin-right:auto">蒙特卡洛模拟 · 本地计算</small>
+<button id="blank">新建模型</button><button id="demo">载入示例</button><button id="load">导入模型</button><input type="file" hidden id="file" accept=".json"><button id="library">本地模型库</button><button id="save">保存模型 ↓</button><button id="language" lang="en">English</button></header>
+<main><div class="line"><input id="title" aria-label="模型名称"><div class="settings"><select id="method" aria-label="抽样方法"><option value="lhs">拉丁超立方</option><option value="mc">普通蒙特卡洛</option></select><label>次数 <input id="n" type="number"></label><label>种子 <input id="seed" type="number"></label><button class="primary" id="run">▶　运行模拟</button></div></div>
+<div class="tabline"><nav role="tablist" aria-label="风险模拟">
+<button role="tab" id="inputTab" aria-controls="editor" aria-selected="true"><svg viewBox="0 0 20 20"><path d="M2 5h4m4 0h8M2 15h8m4 0h4"/><circle cx="8" cy="5" r="2"/><circle cx="12" cy="15" r="2"/></svg>输入</button>
+<button role="tab" id="outputTab" aria-controls="outputPanel" aria-selected="false" tabindex="-1"><svg viewBox="0 0 20 20"><path d="M2 2v16h16M6 14V9m5 5V3m5 11V6"/></svg>输出</button>
+</nav><div id="status" role="status"></div></div>
+<section id="editor" role="tabpanel" aria-labelledby="inputTab">
+<div id="checks"><label><input id="cvEnabled" type="checkbox">收敛性分析</label>
+<div id="cvOptions" hidden>
+<label>独立重复次数<input id="cvRepeats" type="number" min="2" max="10"></label>
+<label>均值与 P95 容差 (%)<input id="cvTolerance" type="number" min="0" max="100" step="any"></label>
+<label>负值概率容差（百分点）<input id="cvProbability" type="number" min="0" max="100" step="any"></label>
+<label><input id="cvAuto" type="checkbox">达标自动停止</label>
+<span class="hint">顶部次数为每个种子的上限。各档重新抽样，全部勾选项（未勾选时为全部公式）的档间变化与种子间极差连续两档达标才判定收敛。建议上限至少 10,000。</span>
+</div></div>
+<div class="line"><div class="switch"><button id="inputs"></button><button id="formulas"></button></div>
+<button id="add">＋ 添加变量</button></div>
+<div class="hint" style="margin-top:10px" id="count"></div><div class="scroll"><div class="rows" id="rows"></div></div>
+<div class="hint" id="detail"></div><details><summary>公式语法与建模说明</summary>标识以英文字母开头，可含数字和下划线，区分大小写。输入独立抽样，同一标识复用相同样本。PERT 权重为 4。百分比请用小数。<br>可用 + − * / ^、括号、比较符、min、max、sqrt、abs、log、exp 和 where。例如 where(A &gt; B, A-B, 0)。条件两侧均会计算。勾选“输出”可查看任意一行的统计结果。修改标识时请同步更新引用。<br>可导入本工具保存的 JSON 模型。可在本地模型库中保存模型和实例，或用“保存模型”下载 JSON 备份。</details>
+</section>
+<div id="outputPanel" role="tabpanel" aria-labelledby="outputTab" hidden>
+<section id="empty"><h2>暂无模拟结果</h2><p>在输入页添加公式或勾选需要统计的变量，然后运行模拟。</p><button id="back">返回输入</button></section>
+<div id="report" hidden><section><div class="line"><h2>概率分布</h2><label id="scope" hidden><input id="showAll" type="checkbox"> 同时查看未勾选的公式</label><select id="pick" aria-label="查看输出"></select></div>
+<div id="chart" class="chart"></div><div id="interval"></div>
+<div class="exports" id="pictures"><span>当前项目</span><select id="pictureKind" aria-label="图片类型"><option value="histogram">分布图</option><option value="bars">敏感性排序图</option></select>
+<select id="resolution" aria-label="图片格式"><option value="0">SVG</option><option value="300">PNG · 300 DPI</option><option value="600">PNG · 600 DPI</option></select>
+<button id="picture">导出图片 ↓</button></div></section><section id="stability" hidden></section>
+
+<section><div class="line"><h2>输出汇总</h2><div class="exports">
+<button id="word" class="primary" disabled>导出 Word 报告 ↓</button>
+<button id="archive">可复现性存档 ↓</button><button id="print" disabled>打印 / 保存 PDF</button><button id="export" disabled>导出 CSV ↓</button></div></div>
+<div class="hint" style="margin-top:8px">Word、打印及存档中的报告使用以下设置。排序图沿用下方分析方法。单独导出 CSV 仅含当前显示项，存档包含完整模型和全部结果。</div>
+<details id="customReport"><summary>自定义报告</summary><div id="choices"></div></details>
+<div class="scroll"><table><thead><tr><th>输出</th><th>单位</th><th>均值</th><th>P5</th><th>中位数</th><th>P95</th><th>标准差</th><th>负值占比</th></tr></thead><tbody id="summary"></tbody></table></div></section>
+<aside id="sensitivity" hidden></aside></div></div></main>
+<dialog id="sourceDialog" aria-labelledby="sourceTitle"><h2 id="sourceTitle"></h2>
+<div id="sourceFields"></div><div class="exports"><button id="sourceSave" class="primary">保存来源</button><form method="dialog"><button>取消</button></form></div></dialog>
+<dialog id="vault"  aria-labelledby="vaultTitle">
+<div class="flex"><h2 id="vaultTitle" style="margin-right:auto">本地模型库</h2><button id="closeVault">关闭</button></div>
+<p class="hint">仅保存在当前浏览器。清除网站数据前，请下载 JSON 备份。打开时按保存的参数重新模拟。</p>
+<label>已存模型<select id="localModels"></select></label>
+<label>模型或实例<select id="localVersions"></select></label>
+<div class="flex"><button class="primary" id="openLocal">打开所选</button><button id="removeLocal">删除所选</button></div>
+<hr>
+<p class="hint">保存当前编辑内容。实例独立保存到上方选中的模型下。</p>
+<div class="flex"><button id="storeModel">保存为本地模型</button><button id="storeInstance">保存为实例</button></div>
+<div role="status" id="vaultMessage"></div>
+</dialog>
+<dialog id="builder" aria-labelledby="builderTitle">
+<h2 id="builderTitle"></h2>
+<div id="palette">
+<div><input type="search" id="lookup" aria-label="搜索标识或名称"><div id="refs"></div></div>
+<div><b>运算符</b><div id="keys"></div></div>
+<div><b>函数</b><div id="functions"></div></div>
+</div>
+<label for="draft">表达式</label>　<span class="hint">点击插入，选中文本后可用函数包裹。</span>
+<textarea id="draft" rows="3" spellcheck="false"></textarea>
+<div class="flex"><span id="issue" role="status"></span><button id="discard">取消</button><button class="primary" id="applyExpr">应用</button></div>
+</dialog><script src="umd/index.js"></script><script src="i18n.js"></script><script src="panel.js"></script><script src="docx.js"></script><script src="convergence.js"></script><script src="report.js"></script><script src="formula.js"></script><script src="builder.js"></script><script src="interval.js"></script><script src="fit.js"></script><script src="fit-data.js"></script><script src="fit-ui.js"></script><script src="research.js"></script><script src="app.js"></script><script src="library.js"></script></html>
